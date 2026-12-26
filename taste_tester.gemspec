@@ -23,7 +23,7 @@ Gem::Specification.new do |s|
   s.platform = Gem::Platform::RUBY
   s.extra_rdoc_files = %w{README.md LICENSE}
 
-  s.bindir = %w{bin}
+  s.bindir = 'bin'
   s.executables = %w{taste-tester}
   s.files = %w{README.md LICENSE} +
     Dir.glob('{lib,scripts}/**/*', File::FNM_DOTMATCH).
