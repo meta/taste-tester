@@ -147,8 +147,10 @@ module TasteTester
       # 2. See if user is us, or someone else
       # 3. if someone else is testing: emit username, exit with code 42 which
       #    short circuits the test verb
-      # This is written as a squiggly heredoc so the indentation of the awk is
-      # preserved. Later we remove the newlines to make it a bit easier to read.
+      # The POSIX version uses only shell builtins, so the target needs no awk.
+      # The owner is the last space- or tab-separated word on the line.
+      # A last line without a newline is still read; testing "${line:+x}"
+      # instead of "$line" keeps bash -x from printing that line.
       if TasteTester::Config.windows_target
         shellcode = <<~ENDOFSHELLCODE
           Get-Content #{config_file} | ForEach-Object {
@@ -163,12 +165,18 @@ module TasteTester
         ENDOFSHELLCODE
       else
         shellcode = <<~ENDOFSHELLCODE
-          awk "\\$0 ~ /^#{USER_PREAMBLE}/{
-            if (\\$NF != \\"#{@user}\\"){
-              print \\$NF;
-              exit 42
-            }
-          }" #{config_file}
+          while IFS= read -r line || [ -n "${line:+x}" ]; do
+            case "$line" in
+              "#{USER_PREAMBLE}"*)
+                owner=${line%"${line##*[! \t]}"}
+                owner=${owner##*[ \t]}
+                if [ "$owner" != "#{@user}" ]; then
+                  printf '%s\\n' "$owner"
+                  exit 42
+                fi
+                ;;
+            esac
+          done < #{config_file}
         ENDOFSHELLCODE
         shellcode.chomp!
       end
