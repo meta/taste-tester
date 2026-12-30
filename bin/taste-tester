@@ -84,7 +84,7 @@ MODES:
 
   upload
     Sync your local repo to your virtual Chef server (i.e. just the first step
-    of 'test'). By defailt, it intelligently uploads whatever has changed since
+    of 'test'). By default, it intelligently uploads whatever has changed since
     the last time you ran upload (or test), but tracking git changes (even
     across branch changes). You may specify -f to force a full upload of all
     cookbooks and roles. It also does a fair amount of sanity checking on
@@ -315,7 +315,7 @@ MODES:
       '-J', '--jumps JUMP',
       'Uses ssh\'s `ProxyJump` support to ssh across bastion/jump hosts. ' +
       'This is particularly useful in tunnel mode to test machines that ' +
-      'your workstatation doesn\'t have direct access to. The format is ' +
+      'your workstation doesn\'t have direct access to. The format is ' +
       'the same as `ssh -J`: a comma-separated list of hosts to forward ' +
       'through.'
     ) do |jumps|
@@ -367,7 +367,7 @@ MODES:
     end
 
     opts.on(
-      '--json', 'Format output as JSON for programatic consumption.' +
+      '--json', 'Format output as JSON for programmatic consumption.' +
       ' Default to false. Works on impact.'
     ) do
       options[:json] = true

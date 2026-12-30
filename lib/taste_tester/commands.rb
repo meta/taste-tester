@@ -290,7 +290,7 @@ module TasteTester
     def self.impact
       # Use the repository specified in config.rb to calculate the changes
       # that may affect Chef. These changes will be further analyzed to
-      # determine specific roles which may change due to modifed dependencies.
+      # determine specific roles which may change due to modified dependencies.
       repo = BetweenMeals::Repo.get(
         TasteTester::Config.repo_type,
         TasteTester::Config.repo,
@@ -388,7 +388,7 @@ module TasteTester
         databags.each { |db| logger.info("\t#{db}") }
       end
 
-      # Use Knife to list the dependecies for each role in the roles directory.
+      # Use Knife to list the dependencies for each role in the roles directory.
       # This creates a recursive tree structure that is then searched for
       # instances of modified cookbooks. This can be slow since it must read
       # every line of the Knife output, then search all roles for dependencies.

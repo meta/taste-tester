@@ -30,7 +30,7 @@ module TasteTester
       @port = TasteTester::Config.tunnel_port
       @server = server
       # park any tunnel specific configured options here
-      # these options cannot be configred by the ssh_generator so
+      # these options cannot be configured by the ssh_generator so
       # they need to be appended to the ssh_generator_cmd
       @tunnel_options = "-f -R #{@port}:localhost:#{@server.port} "
       # these should include all the tunnel options plus
@@ -68,7 +68,7 @@ module TasteTester
     def self.kill(name)
       ssh = TasteTester::SSH.new(name)
       # Since commands are &&'d together, and we're using &&, we need to
-      # surround this in paryns, and make sure as a whole it evaluates
+      # surround this in parens, and make sure as a whole it evaluates
       # to true so it doesn't mess up other things... even though this is
       # the only thing we're currently executing in this SSH.
       if TasteTester::Config.windows_target
