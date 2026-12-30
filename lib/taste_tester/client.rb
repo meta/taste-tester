@@ -225,7 +225,7 @@ module TasteTester
         end
       rescue Errno::ENOENT
         # Normally the temporary file is renamed to the dest name. If this
-        # happens, then the cleanup of of the temporary file doesn't work,
+        # happens, then the cleanup of the temporary file doesn't work,
         # but this is fine and expected.
         nil
       end

@@ -224,7 +224,7 @@ module TasteTester
       # set it if we're in debug
       #
       # This isn't the most optimal place for this. It should be in ssh_util
-      # and we should jam this into the beggining of the cmds list we get,
+      # and we should jam this into the beginning of the cmds list we get,
       # but this is early enough and good enough for now and we can think about
       # that when we refactor tunnel.sh, ssh.sh and ssh_util.sh into one sane
       # class.
@@ -265,7 +265,7 @@ module TasteTester
     def touchcmd
       if TasteTester::Config.windows_target
         # There's no good touch equivalent in Windows. You can force
-        # creation of a new file, but that'll nuke it's contents, which if we're
+        # creation of a new file, but that'll nuke its contents, which if we're
         # 'keeptesting'ing, then we'll loose the contents (PID and such).
         # We can set the timestamp with Get-Item.creationtime, but it must exist
         # if we're not gonna crash. So do both.
@@ -407,7 +407,7 @@ module TasteTester
         ttconfig += <<~ENDOFSCRIPT
           # Begin user-hook specified code
                   #{extra}
-          # End user-hook secified code
+          # End user-hook specified code
 
         ENDOFSCRIPT
       end
