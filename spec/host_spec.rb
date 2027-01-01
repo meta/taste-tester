@@ -70,6 +70,16 @@ describe TasteTester::Host do
         to eq(["bob\n", 42])
     end
 
+    it 'reads another user from a last line with no newline' do
+      expect(run_check("log_level :info\n# TasteTester by bob")).
+        to eq(["bob\n", 42])
+    end
+
+    it 'passes for us on a last line with no newline' do
+      expect(run_check("log_level :info\n# TasteTester by alice")).
+        to eq(['', 0])
+    end
+
     it 'ignores whitespace after the user' do
       expect(run_check("# TasteTester by alice \t\n")).to eq(['', 0])
     end
